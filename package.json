@@ -89,14 +89,16 @@
       "dist/**/*",
       "desktop/**/*",
       "package.json",
-      "!node_modules/**/*"
+      "!node_modules/**/*",
+      "!desktop/icon.png"
     ],
     "mac": {
       "category": "public.app-category.graphics-design",
       "target": [
         "dir"
       ],
-      "identity": null
+      "identity": null,
+      "icon": "desktop/icon.png"
     }
   }
 }
