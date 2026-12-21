@@ -43,3 +43,6 @@ Thumbs.db
 
 # Local visual references (third-party artwork, not for redistribution)
 refs/
+
+# Desktop app build output
+dist-desktop

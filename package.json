@@ -1,8 +1,12 @@
 {
   "name": "pixeland",
+  "version": "1.0.0",
+  "description": "Pixel Glitch: pixelated glitch art with gradient depth.",
   "private": true,
   "license": "MIT",
   "type": "module",
+  "main": "desktop/main.cjs",
+  "productName": "Pixel Glitch",
   "scripts": {
     "ai:check": "node scripts/check-toolcraft-code-health.mjs",
     "dev": "node scripts/run-vite-on-free-port.mjs dev",
@@ -23,7 +27,9 @@
     "verify:delivery": "node scripts/run-delivery-verification.mjs",
     "verify:perf": "node scripts/run-browser-performance.mjs",
     "verify:kernel": "node scripts/run-kernel-benchmarks.mjs",
-    "verify:receipt": "node scripts/toolcraft-verification-receipt.mjs validate"
+    "verify:receipt": "node scripts/toolcraft-verification-receipt.mjs validate",
+    "desktop": "npm run build && electron .",
+    "desktop:build": "npm run build && electron-builder --mac"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
@@ -59,6 +65,8 @@
     "@types/react-dom": "^19.2.3",
     "@types/three": "0.185.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "fake-indexeddb": "6.2.5",
     "postcss": "^8.5.6",
     "postcss-selector-parser": "^7.1.0",
@@ -70,5 +78,25 @@
   },
   "overrides": {
     "csstype": "3.1.3"
+  },
+  "build": {
+    "appId": "com.pixeland.pixelglitch",
+    "productName": "Pixel Glitch",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "target": [
+        "dir"
+      ],
+      "identity": null
+    }
   }
 }
