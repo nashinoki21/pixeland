@@ -47,6 +47,23 @@ npm run dev
 
 `npm run dev` prints the local address to open. No accounts, keys or environment variables are needed. Uploaded photos and your settings are kept in the browser's own storage.
 
+## Mac app
+
+Pixel Glitch can also run as its own Mac app, built with Electron. Build it on a Mac:
+
+```bash
+npm install
+npm run desktop:build
+open "dist-desktop/mac-arm64/Pixel Glitch.app"
+```
+
+On an Intel Mac the folder is `dist-desktop/mac` instead. Drag the app to Applications to keep it.
+
+- `npm run desktop` builds the web app and opens it in an Electron window without packaging, which is quicker while you're making changes.
+- If npm says Electron's install scripts were blocked, run `npm install-scripts approve electron`, then `npm install` again.
+- The build is unsigned, which is fine for your own Mac. If macOS ever says the app is damaged, sign it locally with `codesign --force --deep --sign - "dist-desktop/mac-arm64/Pixel Glitch.app"`. To give the app to other people, it has to be signed and notarized with an Apple Developer account.
+- Settings and uploads are stored by the app itself, separate from the ones in your browser.
+
 ## How it's built
 
 Pixel Glitch is a [Toolcraft](NOTICE.md) app: Toolcraft provides the editor shell (canvas, controls panel, toolbar, history, persistence and export), and this project supplies the schema and a Canvas 2D renderer.
@@ -60,6 +77,7 @@ Pixel Glitch is a [Toolcraft](NOTICE.md) app: Toolcraft provides the editor shel
 | `src/app/glitch/glitch-controls.ts` | Control sections and defaults |
 | `src/app/app-schema.ts`, `app-composition.tsx` | Wiring into Toolcraft |
 | `e2e/product-*.spec.ts` | Browser acceptance tests, one file per area |
+| `desktop/main.cjs`, `desktop/icon.png` | Electron wrapper for the Mac app, and its icon |
 
 `src/toolcraft/` is a signed copy of the Toolcraft runtime and must not be edited by hand; see `AGENTS.md` for the project rules.
 
