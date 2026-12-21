@@ -1,5 +1,7 @@
 # Pixel Glitch
 
+[![Tests](https://github.com/nashinoki21/pixeland/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/nashinoki21/pixeland/actions/workflows/tests.yml)
+
 A browser tool for making pixelated glitch art. It turns a noise field or your own photo into a grid of cells, tears it apart with seeded glitches, and colors it through a gradient whose shape also shades each cell for a sense of depth. Export the result as PNG or JPG.
 
 ![Pixel Glitch editor showing a gradient-mapped noise glitch with the controls panel](.github/assets/preview-ui.png)
