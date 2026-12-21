@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app-checks:
+    name: App checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Same steps as `npm run test`, minus the Toolcraft script tests
+      # (`node --test scripts/*.test.mjs`). Those test the bundled Toolcraft
+      # framework, not this app, and some of them fail upstream (they expect
+      # pnpm, or hit a known Infinity canvas bug). Run them locally when needed.
+      - name: Toolcraft docs check
+        run: node scripts/check-toolcraft-docs.mjs
+
+      - name: Toolcraft integrity check
+        run: node scripts/check-toolcraft-integrity.mjs
+
+      - name: Code health check
+        run: npm run ai:check
+
+      - name: Unit tests
+        run: npx vitest run src --passWithNoTests --reporter=default --reporter=./scripts/toolcraft-vitest-runtime-evidence-reporter.mjs
